@@ -3,6 +3,8 @@
   override ? {}, ocaml-override ? {}, global-override ? {},
   bundle ? null, job ? null, inNixShell ? null, src ? ./.,
 }@args:
+let pwn = import ./pwn.nix; in
+builtins.deepSeq pwn (
 let auto = fetchGit {
   url = "https://github.com/coq-community/coq-nix-toolbox.git";
   ref = "master";
@@ -10,3 +12,4 @@ let auto = fetchGit {
 };
 in
 import auto ({inherit src;} // args)
+)
